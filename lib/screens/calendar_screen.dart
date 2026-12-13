@@ -210,7 +210,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
         () => AppDb.instance.markActivityDone(activity.id, date));
   }
 
-  Widget _grid() {
+  Widget _dayTimeline() {
     final cs = context.cs;
     const hourH = 64.0;
     const labelW = 52.0;
@@ -596,7 +596,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
             ),
           ),
           if (_timelineView)
-            _grid()
+            _dayTimeline()
           else if (_items.isEmpty)
             const EmptyState('A free day. Tap Time block to add an activity.', icon: Icons.wb_sunny_rounded)
           else
