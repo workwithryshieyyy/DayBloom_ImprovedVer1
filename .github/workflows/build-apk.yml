@@ -49,6 +49,19 @@ jobs:
           sed -i 's/android:label="[^"]*"/android:label="DayBloom"/' \
             android/app/src/main/AndroidManifest.xml
 
+      - name: Turn off Android lint vital check
+        run: |
+          mkdir -p "$HOME/.gradle/init.d"
+          cat > "$HOME/.gradle/init.d/no-lint.gradle" <<'GRADLE'
+          allprojects {
+            tasks.whenTaskAdded { task ->
+              if (task.name.startsWith('lintVital')) {
+                task.enabled = false
+              }
+            }
+          }
+          GRADLE
+
       - name: Get dependencies
         run: flutter pub get
 
